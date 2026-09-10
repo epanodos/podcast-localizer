@@ -105,15 +105,15 @@ class ProductionGateTests(unittest.TestCase):
         self.assertEqual(status, "ok"); self.assertLessEqual(peak, -1.0)
 
     def test_three_sub_ids_token_limit_coverage_and_negation(self):
-        token = json.loads((self.root / "tokenizer.json").read_text()); token["units"][2]["tokens"] = 121; self.write("tokenizer.json", token)
-        coverage = json.loads((self.root / "coverage.json").read_text()); coverage["sources"][0]["unit_ids"] = ["u001"]; self.write("coverage.json", coverage)
-        qa = json.loads((self.root / "qa.json").read_text()); del qa["units"][1]["checks"]["negation"]; self.write("qa.json", qa)
+        token = json.loads((self.root / "tokenizer.json").read_text(encoding='utf-8')); token["units"][2]["tokens"] = 121; self.write("tokenizer.json", token)
+        coverage = json.loads((self.root / "coverage.json").read_text(encoding='utf-8')); coverage["sources"][0]["unit_ids"] = ["u001"]; self.write("coverage.json", coverage)
+        qa = json.loads((self.root / "qa.json").read_text(encoding='utf-8')); del qa["units"][1]["checks"]["negation"]; self.write("qa.json", qa)
         errors = self.errors()
         self.assertIn("tokenizer_not_passed:r003", errors); self.assertIn("source_coverage_missing:s001", errors); self.assertIn("qa_content_checks_missing:u002", errors)
 
     def test_stale_review_subtitle_chapter_and_peak_failure(self):
-        timing = json.loads((self.root / "timing.json").read_text()); timing["units"][0]["end"] = 1.1; self.write("timing.json", timing)
-        chapters = json.loads((self.root / "chapters.json").read_text()); chapters["chapters"][1]["start"] = 1.0; self.write("chapters.json", chapters)
+        timing = json.loads((self.root / "timing.json").read_text(encoding='utf-8')); timing["units"][0]["end"] = 1.1; self.write("timing.json", timing)
+        chapters = json.loads((self.root / "chapters.json").read_text(encoding='utf-8')); chapters["chapters"][1]["start"] = 1.0; self.write("chapters.json", chapters)
         self.write("subtitles.srt", "1\n00:00:00,000 --> 00:00:01,000\n错字\n\n2\n00:00:01,000 --> 00:00:02,000\n仍然不可以。\n\n3\n00:00:02,000 --> 00:00:03,000\n现在可以。\n")
         with mock.patch.object(gate, "ffmpeg_audio", return_value=(-0.5, "ok")):
             errors = self.errors()
@@ -121,14 +121,14 @@ class ProductionGateTests(unittest.TestCase):
         self.assertIn("chapter_actual_start_mismatch:c002", errors); self.assertIn("subtitle_timing_or_text_mismatch:u001", errors); self.assertIn("mp3_true_peak_over_minus_1", errors)
 
     def test_negative_tokens_open_critical_and_required_delivery_gate(self):
-        token = json.loads((self.root / "tokenizer.json").read_text()); token["units"][0]["tokens"] = -1; self.write("tokenizer.json", token)
-        issues = json.loads((self.root / "issues.json").read_text()); issues["issues"].append({"id": "I2", "severity": "critical", "status": "open"}); self.write("issues.json", issues)
-        config = json.loads((self.root / "gate.json").read_text()); del config["delivery_gate"]; self.write("gate.json", config)
+        token = json.loads((self.root / "tokenizer.json").read_text(encoding='utf-8')); token["units"][0]["tokens"] = -1; self.write("tokenizer.json", token)
+        issues = json.loads((self.root / "issues.json").read_text(encoding='utf-8')); issues["issues"].append({"id": "I2", "severity": "critical", "status": "open"}); self.write("issues.json", issues)
+        config = json.loads((self.root / "gate.json").read_text(encoding='utf-8')); del config["delivery_gate"]; self.write("gate.json", config)
         errors = self.errors()
         self.assertIn("tokenizer_not_passed:r001", errors); self.assertIn("open_mustfix:I2", errors); self.assertIn("delivery_gate_missing", errors)
 
     def test_internal_split_and_duplicate_registry_cannot_pass(self):
-        token = json.loads((self.root / "tokenizer.json").read_text())
+        token = json.loads((self.root / "tokenizer.json").read_text(encoding='utf-8'))
         token["units"][0]["internal_segments"] = [{"text": "不", "tokens": 2}, {"text": "可以。", "tokens": 3}]
         self.write("tokenizer.json", token)
         self.write("registry.json", {"episodes": [self.candidate, self.candidate]})
@@ -143,7 +143,7 @@ class ProductionGateTests(unittest.TestCase):
         self.plan["units"][0].pop("source_id")
         self.plan["units"][0]["source_ids"] = ["s001", "s002"]
         self.write("plan.json", self.plan)
-        coverage = json.loads((self.root / "coverage.json").read_text())
+        coverage = json.loads((self.root / "coverage.json").read_text(encoding='utf-8'))
         coverage["sources"][1]["unit_ids"] = ["u001", "u003"]
         self.write("coverage.json", coverage)
         self.assertFalse(any(e.startswith("source_coverage_missing:") for e in self.errors()))
@@ -157,9 +157,9 @@ class ProductionGateTests(unittest.TestCase):
 
     def test_inventory_omission_nonempty_exception_and_unknown_severity(self):
         self.write("source/s003.txt", "unplanned source")
-        inventory = json.loads((self.root / "inventory.json").read_text()); inventory["sources"].append({"id": "s003", "path": "source/s003.txt", "sha256": digest(self.root / "source/s003.txt")}); self.write("inventory.json", inventory)
-        coverage = json.loads((self.root / "coverage.json").read_text()); coverage["sources"].append({"source_id": "s003", "unit_ids": []}); coverage["sources"][0]["unit_ids"] = []; self.write("coverage.json", coverage)
-        issues = json.loads((self.root / "issues.json").read_text()); issues["issues"].append({"id": "I3", "severity": "urgent-ish", "status": "open"}); self.write("issues.json", issues)
+        inventory = json.loads((self.root / "inventory.json").read_text(encoding='utf-8')); inventory["sources"].append({"id": "s003", "path": "source/s003.txt", "sha256": digest(self.root / "source/s003.txt")}); self.write("inventory.json", inventory)
+        coverage = json.loads((self.root / "coverage.json").read_text(encoding='utf-8')); coverage["sources"].append({"source_id": "s003", "unit_ids": []}); coverage["sources"][0]["unit_ids"] = []; self.write("coverage.json", coverage)
+        issues = json.loads((self.root / "issues.json").read_text(encoding='utf-8')); issues["issues"].append({"id": "I3", "severity": "urgent-ish", "status": "open"}); self.write("issues.json", issues)
         errors = self.errors()
         self.assertIn("source_coverage_missing:s003", errors); self.assertIn("source_coverage_missing:s001", errors); self.assertIn("issue_severity_invalid:I3", errors)
 
