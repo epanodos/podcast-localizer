@@ -1,0 +1,27 @@
+name: Offline regression tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install audio inspection tools
+        run: choco install ffmpeg --yes --no-progress
+      - name: Core tests
+        run: python -m unittest discover -s tests -v
+      - name: Runner and evidence tests
+        run: python -m unittest discover -s tools -p "test_*.py" -v
+      - name: Synthetic integration and resume
+        run: |
+          python examples/mock_episode.py --output work/demo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python examples/mock_episode.py --output work/demo
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tools/localizer_run.py run-all --config work/demo/run.json
+      - name: Public content check
+        run: python tools/check_public_tree.py

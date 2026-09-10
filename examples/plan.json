@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "units": [
+    {"id": "demo001", "speaker": "A", "text": "我们今天讨论阅读。", "en_text": "Today we discuss reading.", "source_start": 0, "source_end": 2, "source_segment_ids": [1]},
+    {"id": "demo002", "speaker": "B", "text": "一个好问题，比标准答案更有趣。", "en_text": "A good question is more interesting than a standard answer.", "source_start": 2, "source_end": 5, "source_segment_ids": [2]}
+  ]
+}
