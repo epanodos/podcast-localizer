@@ -10,6 +10,8 @@
 
 ## 两套现存计划格式
 
+现已提供 `python tools/plan_adapter.py --input RENDER_PLAN --output NEW_REVIEW_PLAN`。它保留原字段及扩展字段，为每个单位增加等值zh_text和字符串source_ids，冲突即失败；显式readings必须原样拼回正文。输出拒绝覆盖，打印输入/输出SHA-256。应在预审前运行，两份文件分别冻结。转换不生成章节、源清单、审核证据，也不从信息不足的审核计划猜测合成参数；当前仅支持合成计划到审核视图。
+
 合成计划`schema_version:1`：units包含id、speaker(A/B)、text、en_text、source_start、source_end、source_segment_ids；可有source_turn_ids、reuse。可选reading_units为{id,parent_id,text}，按父顺序拼回必须等于原文。例子见examples/plan.json。
 
 审核计划：units使用zh_text及source_id/source_ids，另带reading_units、章节与覆盖证据。具体必需项由tools/check_production.py校验，完整人工夹具在tools/test_check_production.py和test_production_v04.py。它与合成计划尚未合并，接入方应在生成前显式转换并冻结两者，禁止审核后补字段伪称旧审核有效。
@@ -23,7 +25,9 @@
 - master、timing、bilingual、transcript：来自真实PCM长度的成品时轴。
 - 最终音频、简介、章节、报告：交付版本全部绑定同一清单。
 
-合成器只生成WAV及侧车，未包含完整MP3最终封装器。成品MP3应从最终PCM单次编码，再执行解码与真峰值检查，不将样本峰值当真峰值。
+通用封装器tools/package_episode.py已提取。调用：`python tools/package_episode.py --plan PLAN --units-dir UNITS --chapters CHAPTERS --output-dir NEW_OUTPUT`。chapters为含unit_id/title/summary的有序列表。原媒体可选，使用--original-media指定含segments的清单，--media-root指定相对路径根；每项含anchor（before:ID或after:ID）、path、sha256、source_start/source_end。无原媒体时直接拼中文。
+
+默认同人额外间隔120ms、换人200ms，可用--same-speaker-gap-ms与--speaker-change-gap-ms调整；内部静音保持原样。使用实际样本数计算时间，避免非整数采样间隔积累误差。输出目录必须不存在；MP3真峰值超过--true-peak-limit（默认−1dBTP）保留失败候选和QA，不生成完成manifest。manifest只证明封装，不代表全制作验收。简介使用prepare_delivery.py在另一新目录生成并审核后再交付。
 
 ## 局部失效规则
 

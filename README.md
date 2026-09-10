@@ -1,6 +1,6 @@
-# Podcast Localizer
+# 英文播客克隆为中文
 
-把外语播客制作成中文音频、双语稿、中文字幕与节目简介的 **Agent 辅助工程工具集**。
+Podcast Localizer 将英文播客制作成保留参考音色的中文音频，输出双语逐段稿、中文字幕、章节时间轴和节目简介。支持本地合成、断点恢复与局部返修，由 Agent 协助完成翻译和审核。
 
 当前版本：`0.1.0-preview`。从多轮真实制作中提取的合成、恢复、交付检查工具及故障经验；不是下载后输入链接即可无人值守完成的成品应用。
 
@@ -8,6 +8,8 @@
 
 | 模块 | 当前能力 | 边界 |
 |---|---|---|
+| `tools/package_episode.py` | WAV/MP3封装、实际时间轴、双语稿、字幕、章节、真峰值门槛 | 只封装已生成单元；简介正文仍由Agent编写 |
+| `tools/plan_adapter.py` | 合成计划转审核视图、字段冲突与朗读重构检查 | 不生成审核结论，不推断缺失声线或源时间 |
 | `pipeline/full_pipeline.py` | 意群预检、参考条件合成、内容缓存、断点续作、PCM拼接、双语稿及字幕 | 两个逻辑声线A/B；真实TTS依赖兼容的本地IndexTTS-2运行库，见安装说明 |
 | `tools/localizer_run.py` | 声明式依赖执行、输入输出哈希、日志、恢复、Windows GPU锁 | 不自动翻译，不自动调用Agent；仅运行用户审查过的配置 |
 | `tools/production_support.py` | 环境探针、进度观察、进程耗时 | 观察器不会自行唤醒Agent或修复错误 |
@@ -45,6 +47,8 @@ python tools/check_production.py --help
 当前自动化只覆盖表中已实现模块。完整制作仍需Agent补齐来源、翻译与审核；本仓库不附真人音色、节目音频、模型权重、私人制作记录。
 
 ## 文档入口
+
+- [下一阶段收敛计划与验收条件](docs/consolidation.md)
 
 - [安装与实际调用](docs/setup.md)
 - [架构、数据格式与恢复](docs/architecture.md)
