@@ -4,8 +4,11 @@ __pycache__/
 .env
 .env.*
 *.local.json
+project.json
 work/
 episodes/
+deliveries/
+state/
 checkpoints/
 *.wav
 *.mp3

@@ -1,11 +1,10 @@
-# 开发约束
+# 开发与协作约定
 
-- 先读README能力矩阵。此版本是工程预览，不能称为已实现一键整期自动化。
-- 制作规范唯一维护于skills/podcast-localizer/references/production-standard.md；Skill是执行入口，不复制整份规范。
-- 生产素材放仓库外或被忽略的work目录。不得引入私有路径、账号、参考声线、真实转写与审核日志。
-- 已认可音频不可覆盖；缓存须检查内容键、完成记录和PCM。
-- 未听检不得写听检通过；测试夹具中的审核记录不是实际审核。
-- 生产授权不等于发布授权；下载配置中的URL和脚本须先审查。
-- 不修改共享模型环境，不隐式安装新服务。真实模型依赖保持可选。
-- 先做最小改动。改后运行tests及适用的tools测试，维护README能力矩阵。
-- 导出代码与私人生产库是不同版本；公开修改不自动部署回生产。
+- 本仓库是开源通用工具箱（`podcast-localizer` V2），不存放任何私人生产记录、真实播客原音、真人参考声线、模型权重或个人绝对路径。
+- 面向 Agent 的标准制作规范维护于 [skills/podcast-localizer/SKILL.md](skills/podcast-localizer/SKILL.md) 与 [skills/podcast-localizer/references/sop.md](skills/podcast-localizer/references/sop.md)。
+- 保持核心模块（`config` / `core` / `mastering` / `delivery` / `audio_qa` / `gpu_daemon` / `cli`）默认仅依赖 Python 标准库，确保无需 GPU 即可通过全部回归测试与 Mock 演示；`faster-whisper`、`IndexTTS-2`、`torch`、`pypinyin` 均按需懒加载。
+- 修改代码后，务必在仓库根目录运行：
+  1. `python -m unittest discover -s tests -v`
+  2. `python localizer.py demo --output work/demo`
+  3. `python tools/check_public_tree.py`
+- 任何用户生产素材与运行产物均放入 `.gitignore` 已忽略的 `work/`、`episodes/`、`deliveries/`、`state/` 目录，绝不提交进 Git。

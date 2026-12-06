@@ -1,12 +1,11 @@
-# 第三方与来源
+# 第三方项目与致谢
 
-本次公开提取的是项目自身编写的包装器、检查器、测试和文档；没有把上游模型源码或权重复制到仓库。
+本仓库仅包含自有代码、配置模板、测试与文档，不随仓库分发任何模型权重、音频素材或第三方二进制文件。
 
-- [IndexTTS](https://github.com/index-tts/index-tts)：可选语音生成后端。当前适配器依赖本地IndexTTS-2扩展接口`aux_paths`，不是上游所有版本通用接口。
-- [WhisperX](https://github.com/m-bain/whisperX)：转录/对齐/分人架构参考，未作为当前公开自动流水线集成。
-- [VideoLingo](https://github.com/Huanshere/VideoLingo)：分段、术语、翻译与输出分层参考，未复制实现。
-- [SoniTranslate](https://github.com/R3gm/SoniTranslate)：配音工具模块组织参考，未复制实现。
-- [Prefect](https://github.com/PrefectHQ/prefect)：缓存、任务级重试和持久状态参考；本项目不依赖Prefect或其云服务。
-- [FFmpeg](https://ffmpeg.org/)：用户另行安装的解码、编码和测量工具；不随仓库分发。
+- [IndexTTS / IndexTTS-2](https://github.com/index-tts/index-tts)：可选本地零样本语音克隆后端。V2 适配器通过 `inspect.signature` 同时兼容标准上游版本与离线 `aux_paths` 扩展版本。
+- [faster-whisper](https://github.com/SYSTRAN/faster-whisper)：可选本地词级 ASR 转写后端。
+- [FFmpeg / FFprobe](https://ffmpeg.org/)：用于音频解码校验、EBU R128 两遍响度归一化（`-16 LUFS` / `-1.1 dBTP`）及 MP3 编码，需由用户自行安装并加入 `PATH`。
+- [pypinyin](https://github.com/mozillazg/python-pinyin)：可选依赖，用于音频体检中的中文音素/多音字编辑距离对比。
+- 思路启发参考：[WhisperX](https://github.com/m-bain/whisperX)、[VideoLingo](https://github.com/Huanshere/VideoLingo)、[SoniTranslate](https://github.com/R3gm/SoniTranslate)。
 
-上游接口、依赖和模型条件以各项目实际版本为准。本仓库MIT许可不覆盖第三方软件、模型或节目素材。
+本仓库自有代码与文档采用 MIT 许可证；上游模型、运行库及用户自行提供的播客素材遵循其各自许可证与版权条款。

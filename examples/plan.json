@@ -1,7 +1,32 @@
 {
   "schema_version": 1,
   "units": [
-    {"id": "demo001", "speaker": "A", "text": "我们今天讨论阅读。", "en_text": "Today we discuss reading.", "source_start": 0, "source_end": 2, "source_segment_ids": [1]},
-    {"id": "demo002", "speaker": "B", "text": "一个好问题，比标准答案更有趣。", "en_text": "A good question is more interesting than a standard answer.", "source_start": 2, "source_end": 5, "source_segment_ids": [2]}
+    {
+      "id": "u001",
+      "speaker": "A",
+      "text": "欢迎回来。今天我们聊聊为什么好的问题往往比标准答案更有生命力。",
+      "en_text": "Welcome back. Today we talk about why good questions often outlive standard answers.",
+      "source_start": 0.0,
+      "source_end": 4.2,
+      "source_segment_ids": [1]
+    },
+    {
+      "id": "u002",
+      "speaker": "B",
+      "text": "没错，而且你会发现，每次我们在大英博物馆看到手稿，最打动人的都是作者在页边写下的疑问。",
+      "en_text": "Exactly, and whenever we see manuscripts at the British Museum, the most striking parts are the questions scribbled in the margins.",
+      "source_start": 4.2,
+      "source_end": 9.8,
+      "source_segment_ids": [2, 3]
+    },
+    {
+      "id": "u003",
+      "speaker": "C",
+      "text": "作为嘉宾我补充一句：这就像播客制作一样，留白和节奏往往比堆砌信息更重要。",
+      "en_text": "As a guest I would add: it is just like podcast production, where pacing and pauses matter more than cramming information.",
+      "source_start": 9.8,
+      "source_end": 15.0,
+      "source_segment_ids": [4]
+    }
   ]
 }

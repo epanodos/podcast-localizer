@@ -1,0 +1,33 @@
+{
+  "podcast_name": "My Localized Podcast",
+  "workspace": "./work",
+  "episodes_dir": "./work/episodes",
+  "delivery_dir": "./work/deliveries",
+  "state_dir": "./work/state",
+  "glossary_path": "./glossary.example.json",
+  "speakers": {
+    "A": "./work/voices/host_a_15s.wav",
+    "B": "./work/voices/host_b_15s.wav"
+  },
+  "asr": {
+    "model": "large-v3-turbo",
+    "device": "cuda",
+    "compute_type": "float16",
+    "language": "en",
+    "python": ""
+  },
+  "tts": {
+    "runtime": "./path/to/index-tts",
+    "python": "",
+    "mode": "grouped_fast",
+    "offline": false,
+    "low_priority": true
+  },
+  "mastering": {
+    "target_lufs": -16.0,
+    "true_peak_limit_dbtp": -1.1
+  },
+  "delivery": {
+    "contact_note": ""
+  }
+}

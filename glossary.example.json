@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "protected_terms": [
+    "凡尔赛宫",
+    "大英博物馆",
+    "华盛顿特区",
+    "The Rest Is History"
+  ],
+  "glossary": {
+    "〇": {
+      "zh": "零"
+    },
+    "霰弹": {
+      "zh": "xian4dan4"
+    }
+  }
+}

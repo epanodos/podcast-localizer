@@ -1,27 +1,38 @@
-name: Offline regression tests
+name: Offline Regression & Privacy Gate
+
 on: [push, pull_request]
+
 permissions:
   contents: read
+
 jobs:
-  windows:
-    runs-on: windows-latest
+  test:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install audio inspection tools
+      - name: Install FFmpeg (Windows)
+        if: runner.os == 'Windows'
         run: choco install ffmpeg --yes --no-progress
-      - name: Core tests
+      - name: Install FFmpeg (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Run unit & integration tests
         run: python -m unittest discover -s tests -v
-      - name: Runner and evidence tests
-        run: python -m unittest discover -s tools -p "test_*.py" -v
-      - name: Synthetic integration and resume
+      - name: Run zero-GPU end-to-end demo (first run + cache-hit resume)
+        shell: python
         run: |
-          python examples/mock_episode.py --output work/demo
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python examples/mock_episode.py --output work/demo
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python tools/localizer_run.py run-all --config work/demo/run.json
-      - name: Public content check
+          import subprocess, sys
+          for cmd in [
+              [sys.executable, "localizer.py", "doctor"],
+              [sys.executable, "localizer.py", "demo", "--output", "work/ci-demo"],
+              [sys.executable, "localizer.py", "demo", "--output", "work/ci-demo"],
+          ]:
+              subprocess.run(cmd, check=True)
+      - name: Public tree privacy & hygiene gate
         run: python tools/check_public_tree.py

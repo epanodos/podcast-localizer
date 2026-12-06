@@ -1,0 +1,18 @@
+{
+  "id": "demo-001",
+  "number": "001",
+  "podcast": "Synthetic Podcast Demo",
+  "original_episode": "1",
+  "original_title": "Why Good Questions Matter",
+  "chinese_title": "为什么好问题更耐听（合成演示）",
+  "published": "2026-01-01",
+  "hosts": [
+    {"name_zh": "主持甲", "name_original": "Host A"},
+    {"name_zh": "主持乙", "name_original": "Host B"},
+    {"name_zh": "嘉宾丙", "name_original": "Guest C"}
+  ],
+  "prose": {
+    "summary": "这是一段无需 GPU 和模型权重即可运行的合成流水线演示，用于验证语义分段、按说话人分组渲染、断点缓存复用、自适应母带拼接、音频体检与侧车生成。",
+    "host_roles": "三条合成声线（A/B/C）演示多人对谈及嘉宾声线扩展，并非真实语音。"
+  }
+}
