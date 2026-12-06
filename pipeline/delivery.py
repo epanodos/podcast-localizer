@@ -147,7 +147,8 @@ def verify_audio_decode(audio_path: Path, expected_seconds: float, *, tolerance:
     dec = subprocess.run(
         [ffmpeg, "-v", "error", "-xerror", "-i", str(audio_path), "-f", "null", os.devnull],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     if dec.returncode:
@@ -155,7 +156,8 @@ def verify_audio_decode(audio_path: Path, expected_seconds: float, *, tolerance:
     probe = subprocess.run(
         [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(audio_path)],
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     try:

@@ -72,7 +72,8 @@ def cmd_doctor(cfg: ProjectConfig, _args: argparse.Namespace) -> dict[str, Any]:
         probe = subprocess.run(
             [nvidia_smi, "--query-gpu=name,memory.total,memory.free", "--format=csv,noheader"],
             capture_output=True,
-            text=True,
+            encoding="utf-8",
+            errors="replace",
             check=False,
         )
         if probe.returncode == 0 and probe.stdout.strip():
@@ -430,14 +431,11 @@ def cmd_daemon(cfg: ProjectConfig, args: argparse.Namespace) -> dict[str, Any]:
 
 
 def cmd_demo(_cfg: ProjectConfig, args: argparse.Namespace) -> dict[str, Any]:
-    demo_script = REPO_ROOT / "examples" / "mock_episode.py"
-    proc = subprocess.run(
-        [sys.executable, str(demo_script), "--output", str(args.output)],
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    return json.loads(proc.stdout)
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from examples import mock_episode
+
+    return mock_episode.run_demo(args.output)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -527,6 +525,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except OSError:
+                pass
     parser = build_parser()
     args = parser.parse_args(argv)
     cfg = ProjectConfig.load(config_path=args.config, workspace=args.workspace)

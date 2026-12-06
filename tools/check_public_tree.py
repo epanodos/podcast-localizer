@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,11 @@ def check_tree(root: Path = ROOT) -> list[str]:
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        except OSError:
+            pass
     errors = check_tree(ROOT)
     print({"root": str(ROOT), "errors": errors, "status": "passed" if not errors else "failed"})
     return int(bool(errors))

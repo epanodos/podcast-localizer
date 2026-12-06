@@ -59,7 +59,7 @@ class CliAndDaemonTests(unittest.TestCase):
             p1 = subprocess.run(
                 [sys.executable, str(ROOT / "localizer.py"), "demo", "--output", str(demo_dir)],
                 capture_output=True,
-                text=True,
+                encoding="utf-8",
                 check=True,
             )
             r1 = json.loads(p1.stdout)
@@ -72,7 +72,7 @@ class CliAndDaemonTests(unittest.TestCase):
             p2 = subprocess.run(
                 [sys.executable, str(ROOT / "localizer.py"), "demo", "--output", str(demo_dir)],
                 capture_output=True,
-                text=True,
+                encoding="utf-8",
                 check=True,
             )
             r2 = json.loads(p2.stdout)
